@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2000" width="1600" height="2000" role="img">
+<defs>
+  <filter id="mat-g" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.16" numOctaves="4" seed="35" result="t"/>
+        <feColorMatrix in="t" type="saturate" values="0"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.42"/></feComponentTransfer>
+      </filter>
+  <linearGradient id="mat-l" x1="0" y1="0" x2="1" y2="0.35">
+    <stop offset="0%" stop-color="#EBE2D2" stop-opacity="0.85"/>
+    <stop offset="42%" stop-color="#EBE2D2" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#B4A48A" stop-opacity="0.55"/>
+  </linearGradient>
+  <pattern id="mat" patternUnits="userSpaceOnUse" width="1600" height="2000">
+    <rect width="1600" height="2000" fill="#D9CDB8"/>
+    <rect width="1600" height="2000" filter="url(#mat-g)" opacity="0.5" style="mix-blend-mode:multiply"/>
+    <rect width="1600" height="2000" fill="url(#mat-l)" style="mix-blend-mode:soft-light"/>
+  </pattern>
+  <linearGradient id="wall" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0%" stop-color="#EFEAE1"/>
+    <stop offset="100%" stop-color="#DFD7CA"/>
+  </linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#CFC5B4"/>
+    <stop offset="100%" stop-color="#DFD7CA"/>
+  </linearGradient>
+  <radialGradient id="keylight" cx="0.3" cy="0.18" r="0.85">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+    <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.78">
+    <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.3"/>
+  </radialGradient>
+  <radialGradient id="contact" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0%" stop-color="#000000" stop-opacity="0.42"/>
+    <stop offset="60%" stop-color="#000000" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="soften" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="19"/>
+  </filter>
+  <filter id="film" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="35"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter></defs>
+  <rect width="1600" height="2000" fill="url(#mat)"/>
+  <rect width="1600" height="2000" fill="url(#keylight)"/>
+  <path d="M 0 1240 L 1600 880 L 1600 2000 L 0 2000 Z" fill="#B4A48A" opacity="0.5"/>
+  <path d="M 0 1240 L 1600 880" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" fill="none"/>
+  <rect width="1600" height="2000" fill="url(#vignette)" style="mix-blend-mode:multiply"/>
+  <rect width="1600" height="2000" filter="url(#film)" opacity="0.055" style="mix-blend-mode:multiply"/>
+</svg>

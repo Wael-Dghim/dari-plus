@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+# Note: `next dev` and `next build` share this directory. Running a production
+# build while a dev server is up corrupts its webpack chunks.
+.next/
+out/
+build/
+
+# Local file-backed datasource — orders, quotes, accounts written in dev.
+# Production runs on Supabase; this is per-machine state, never shared.
+.data/
+
+# Secrets. .env.example is committed; anything resolved locally is not.
+.env
+.env*.local
+
+# Tooling
+tsconfig.tsbuildinfo
+next-env.d.ts
+.claude/
+.vercel
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+*.pem

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2000" width="1600" height="2000" role="img">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0.25" y2="1">
+    <stop offset="0%" stop-color="#E3D6C7"/>
+    <stop offset="100%" stop-color="#CDBBA6"/>
+  </linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#B9A48C"/>
+    <stop offset="100%" stop-color="#CDBBA6"/>
+  </linearGradient>
+  <radialGradient id="keylight" cx="0.3" cy="0.18" r="0.85">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+    <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.78">
+    <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.3"/>
+  </radialGradient>
+  <radialGradient id="contact" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0%" stop-color="#000000" stop-opacity="0.42"/>
+    <stop offset="60%" stop-color="#000000" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="soften" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="19"/>
+  </filter>
+  <filter id="film" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="34"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <filter id="mat-g" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="turbulence" baseFrequency="0.62 0.62" numOctaves="2" seed="34" result="t"/>
+        <feColorMatrix in="t" type="saturate" values="0"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+      </filter>
+  <linearGradient id="mat-l" x1="0" y1="0" x2="1" y2="0.35">
+    <stop offset="0%" stop-color="#FBF8F3" stop-opacity="0.85"/>
+    <stop offset="42%" stop-color="#FBF8F3" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#CFC5B6" stop-opacity="0.55"/>
+  </linearGradient>
+  <pattern id="mat" patternUnits="userSpaceOnUse" width="1600" height="2000">
+    <rect width="1600" height="2000" fill="#EFE9DF"/>
+    <rect width="1600" height="2000" filter="url(#mat-g)" opacity="0.5" style="mix-blend-mode:multiply"/>
+    <rect width="1600" height="2000" fill="url(#mat-l)" style="mix-blend-mode:soft-light"/>
+  </pattern></defs>
+  <rect width="1600" height="2000" fill="url(#wall)"/>
+  <rect y="1320" width="1600" height="680" fill="url(#floor)"/>
+  <rect y="1320" width="1600" height="1.5" fill="#000000" opacity="0.07"/>
+  <rect width="1600" height="2000" fill="url(#keylight)"/>
+  <rect x="128" y="200" width="416" height="840" fill="#FFFFFF" opacity="0.13"/>
+  <rect x="128" y="200" width="416" height="840" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <ellipse cx="800" cy="1720" rx="672" ry="140" fill="#CFC5B6" opacity="0.18"/>
+    <ellipse cx="800" cy="1514" rx="674.56" ry="52" fill="url(#contact)" opacity="1"/>
+    <rect x="321.28" y="1400" width="957.44" height="90" fill="#CFC5B6"/>
+    <rect x="256" y="880" width="1088" height="520" fill="url(#mat)"/>
+    <line x1="618.6666666666667" y1="880" x2="618.6666666666667" y2="1400" stroke="#CFC5B6" stroke-width="2" opacity="0.8"/>
+    <line x1="981.3333333333334" y1="880" x2="981.3333333333334" y2="1400" stroke="#CFC5B6" stroke-width="2" opacity="0.8"/>
+    <rect x="256" y="880" width="1088" height="31.2" fill="#FFFFFF" opacity="0.16"/>
+    <rect x="256" y="1348" width="1088" height="52" fill="#CFC5B6" opacity="0.35"/>
+    <rect x="399.2533333333334" y="1124.4" width="76.16000000000001" height="3" fill="#9C7C4A"/>
+    <rect x="761.92" y="1124.4" width="76.16000000000001" height="3" fill="#9C7C4A"/>
+    <rect x="1124.5866666666668" y="1124.4" width="76.16000000000001" height="3" fill="#9C7C4A"/>
+  <rect width="1600" height="2000" fill="url(#vignette)" style="mix-blend-mode:multiply"/>
+  <rect width="1600" height="2000" filter="url(#film)" opacity="0.055" style="mix-blend-mode:multiply"/>
+</svg>

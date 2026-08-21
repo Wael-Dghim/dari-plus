@@ -1,0 +1,20 @@
+# Normalise line endings.
+# The repo is authored on Windows but builds on Linux CI; committing LF for
+# everything keeps diffs clean and avoids shell scripts arriving with CRLF.
+* text=auto eol=lf
+
+# Binary — never touch these.
+*.ttf  binary
+*.woff binary
+*.woff2 binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico  binary
+
+# Generated. Collapsed in diffs and excluded from language statistics.
+public/images/**  linguist-generated=true
+supabase/seed.sql linguist-generated=true
+package-lock.json linguist-generated=true
