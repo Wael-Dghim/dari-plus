@@ -51,12 +51,13 @@
   <rect x="128" y="200" width="416" height="840" fill="#FFFFFF" opacity="0.13"/>
   <rect x="128" y="200" width="416" height="840" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>
   <ellipse cx="800" cy="1720" rx="672" ry="140" fill="#9C7C52" opacity="0.18"/>
+  <g transform="translate(-224.0 -369.6) scale(1.28)">
     <ellipse cx="800" cy="1412" rx="492.8000000000001" ry="48" fill="url(#contact)" opacity="1"/>
     <rect x="387.8399999999999" y="908" width="26.880000000000003" height="480" fill="url(#mat)"/>
     <rect x="1185.28" y="908" width="26.880000000000003" height="480" fill="url(#mat)"/>
     <rect x="387.8399999999999" y="1205.6" width="824.3200000000002" height="15.680000000000003" fill="#9C7C52" opacity="0.7"/>
     <rect x="351.99999999999994" y="880" width="896.0000000000001" height="28" fill="url(#mat)"/>
-    <rect x="351.99999999999994" y="908" width="896.0000000000001" height="14" fill="#9C7C52"/>
+    <rect x="351.99999999999994" y="908" width="896.0000000000001" height="14" fill="#9C7C52"/></g>
   <rect width="1600" height="2000" fill="url(#vignette)" style="mix-blend-mode:multiply"/>
   <rect width="1600" height="2000" filter="url(#film)" opacity="0.055" style="mix-blend-mode:multiply"/>
 </svg>

@@ -196,9 +196,39 @@ surfaces filled by procedural materials: wood grain from stretched turbulence,
 marble veining from displaced fractal noise, concrete, travertine, linen weave,
 brushed brass.
 
-They are deliberately *art* rather than faux-photography. **To move to real
-photography, drop JPEG/WebP files into `public/images/` using the same
-filenames.** Nothing in the app changes.
+They are deliberately *art* rather than faux-photography.
+
+### Replacing them with real photography
+
+Image URLs are data, not code — they live in `product_images.url` (or
+`src/server/data/seed.ts` on the local datasource). Nothing in the component
+layer needs to change.
+
+1. **Shoot to these ratios.** `object-cover` crops anything else, and it will
+   crop from the centre:
+
+   | Where | Ratio | Filename pattern |
+   | --- | --- | --- |
+   | Product cards, detail gallery | **4:5** portrait | `products/{slug}-{colour}` |
+   | Room / lifestyle shot | 4:5 portrait | `products/{slug}-scene` |
+   | Material close-up | 4:5 portrait | `products/{slug}-detail` |
+   | Collection panels | 4:3 | `editorial/collection-{slug}` |
+   | Hero | 16:9 (safe area centred) | `editorial/hero-primary` |
+   | Material swatches | 1:1 | `materials/{slug}` |
+
+2. **Update the extension.** The seed generates `.svg` paths; a JPEG saved
+   under a `.svg` filename will be served with the wrong content type. Change
+   the extension where the URL is built (`src/server/data/seed.ts`) or in the
+   `product_images` rows, then re-run `npm run gen:seed`.
+
+3. **Turn `dangerouslyAllowSVG` back off.** In `next.config.ts` it exists only
+   because the placeholder art is SVG. Once the catalogue is raster, delete it
+   along with `contentDispositionType` and `contentSecurityPolicy`. This matters
+   most if images ever become client-uploadable: a same-origin SVG can carry
+   script, and rasterising uploads is the safe path.
+
+Remote sources (Supabase Storage, a CDN) need their host added to
+`images.remotePatterns` — `**.supabase.co` is already allowed.
 
 Social cards are a separate matter: they are generated as real **PNG** via
 `next/og`, because every social platform refuses SVG for Open Graph. Arabic

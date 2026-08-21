@@ -20,33 +20,93 @@ import { revealDelay } from "@/lib/motion";
  * animation subscriptions — which is what keeps the editorial pages smooth on a
  * mid-range phone.
  *
- * Reduced motion is handled in CSS: the reveal resolves to its final state, so
- * content is never withheld from anyone.
+ * The governing rule: **content must never be able to stay hidden.** The
+ * animation is decoration; the content is the point. There are four independent
+ * ways an element ends up visible here — a synchronous in-viewport check at
+ * mount, the observer, a global failsafe if the observer never fires at all,
+ * and CSS overrides for reduced-motion and no-JS. Any one of them is enough.
  */
 
+const REVEAL_KEYS = ["reveal", "revealMask", "revealRule"] as const;
+
+/** Flips every reveal attribute an element carries to its visible state. */
+function show(el: HTMLElement): void {
+  // Reveals are one-way: content that has been seen stays visible.
+  for (const key of REVEAL_KEYS) {
+    if (el.dataset[key] !== undefined) el.dataset[key] = "in";
+  }
+}
+
+/** Reveals everything currently in the document, ignoring scroll position. */
+function showAll(): void {
+  const nodes = document.querySelectorAll<HTMLElement>(
+    "[data-reveal],[data-reveal-mask],[data-reveal-rule]",
+  );
+  for (const el of nodes) show(el);
+}
+
 let observer: IntersectionObserver | null = null;
+/** True once the observer has delivered at least one intersecting entry. */
+let observerFired = false;
+/** Set when the observer cannot be constructed at all. */
+let observerUnavailable = false;
+let failsafeScheduled = false;
+
+/**
+ * If the observer has not fired once within a few seconds of the first mount,
+ * treat it as broken and reveal the whole page. Checking that it fired *at all*
+ * — rather than per element — means a working observer keeps its animation on
+ * long pages, while a broken one can never leave content stranded.
+ */
+function scheduleGlobalFailsafe(): void {
+  if (failsafeScheduled) return;
+  failsafeScheduled = true;
+
+  window.setTimeout(() => {
+    if (observerFired) return;
+    observerUnavailable = true;
+    showAll();
+  }, 3000);
+}
 
 function getObserver(): IntersectionObserver | null {
   if (typeof window === "undefined") return null;
   if (observer) return observer;
+  if (observerUnavailable) return null;
 
-  observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const el = entry.target as HTMLElement;
+  if (typeof IntersectionObserver === "undefined") {
+    observerUnavailable = true;
+    return null;
+  }
 
-        // Reveals are one-way: content that has been seen stays visible.
-        for (const key of ["reveal", "revealMask", "revealRule"] as const) {
-          if (el.dataset[key] !== undefined) el.dataset[key] = "in";
+  try {
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observerFired = true;
+          show(entry.target as HTMLElement);
+          observer?.unobserve(entry.target);
         }
-        observer?.unobserve(el);
-      }
-    },
-    // Fires slightly before the element reaches the fold, so the motion is
-    // already underway by the time it is properly in view.
-    { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
-  );
+      },
+      /**
+       * `threshold: 0` — any sliver of the element counts.
+       *
+       * A ratio threshold is a trap here: it is a fraction of the *element's*
+       * area, so an element taller than the viewport can never reach a value
+       * like 0.12, and a short one sitting inside a negative rootMargin may not
+       * either. Either case leaves content permanently at opacity 0.
+       *
+       * The margin is in pixels rather than a percentage for the same reason —
+       * predictable, and not resolved against a root whose height changes as
+       * the mobile URL bar collapses.
+       */
+      { rootMargin: "0px 0px -64px 0px", threshold: 0 },
+    );
+  } catch {
+    observerUnavailable = true;
+    return null;
+  }
 
   return observer;
 }
@@ -86,11 +146,24 @@ export function Reveal({
     if (!el) return;
 
     const io = getObserver();
+
+    // No observer available: show immediately. Hiding content behind a
+    // capability the browser lacks is never the right trade.
     if (!io) {
-      // No observer support: show everything rather than hide it.
-      for (const key of ["reveal", "revealMask", "revealRule"] as const) {
-        if (el.dataset[key] !== undefined) el.dataset[key] = "in";
-      }
+      show(el);
+      return;
+    }
+
+    scheduleGlobalFailsafe();
+
+    /**
+     * Synchronous first pass. The observer's initial callback is asynchronous,
+     * so anything already on screen at mount would otherwise sit blank until it
+     * arrives — and on a fast connection that gap is visible.
+     */
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      show(el);
       return;
     }
 
@@ -128,7 +201,7 @@ export function Reveal({
 
 /**
  * Convenience wrapper for a run of siblings that should cascade.
- * Children are cloned with an incrementing `index`.
+ * Children are cloned with an incrementing delay.
  */
 export function RevealGroup({
   children,

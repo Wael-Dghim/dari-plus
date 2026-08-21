@@ -48,6 +48,7 @@
   <rect y="1480" width="1600" height="520" fill="url(#floor)"/>
   <rect y="1480" width="1600" height="1.5" fill="#000000" opacity="0.07"/>
   <rect width="1600" height="2000" fill="url(#keylight)"/>
+  <g transform="translate(-336.0 -621.6) scale(1.42)">
     <ellipse cx="800" cy="1560" rx="480" ry="40" fill="url(#contact)" opacity="0.5"/>
     <rect x="320" y="680" width="960" height="28" fill="url(#mat)"/>
       <rect x="320" y="708" width="960" height="14" fill="#100E0C"/>
@@ -60,7 +61,7 @@
       <rect x="396.8" y="1242" width="3" height="60" fill="#100E0C" opacity="0.5"/>
       <rect x="1184" y="1242" width="3" height="60" fill="#100E0C" opacity="0.5"/>
     <circle cx="531.2" cy="630" r="35.199999999999996" fill="#9C7C4A" opacity="0.85"/>
-    <rect x="972.8000000000001" y="580" width="80" height="96" fill="#100E0C" opacity="0.6"/>
+    <rect x="972.8000000000001" y="580" width="80" height="96" fill="#100E0C" opacity="0.6"/></g>
   <rect width="1600" height="2000" fill="url(#vignette)" style="mix-blend-mode:multiply"/>
   <rect width="1600" height="2000" filter="url(#film)" opacity="0.055" style="mix-blend-mode:multiply"/>
 </svg>

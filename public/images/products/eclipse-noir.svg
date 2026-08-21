@@ -48,13 +48,14 @@
   <rect y="1480" width="1600" height="520" fill="url(#floor)"/>
   <rect y="1480" width="1600" height="1.5" fill="#000000" opacity="0.07"/>
   <rect width="1600" height="2000" fill="url(#keylight)"/>
+  <g transform="translate(-336.0 -621.6) scale(1.42)">
     <ellipse cx="800" cy="1468" rx="552" ry="56" fill="url(#contact)" opacity="1"/>
     <path d="M 636.8 1044 h 326.40000000000003 v 400 h -326.40000000000003 Z" fill="url(#mat)"/>
     <path d="M 857.6 1044 h 105.6 v 400 h -105.6 Z" fill="#100E0C" opacity="0.4"/>
     <ellipse cx="800" cy="1444" rx="163.20000000000002" ry="27.744000000000003" fill="#100E0C" opacity="0.55"/>
     <path d="M 320 1000 a 480 81.60000000000001 0 0 0 960 0 v 44 a 480 81.60000000000001 0 0 1 -960 0 Z" fill="#100E0C"/>
     <ellipse cx="800" cy="1000" rx="480" ry="81.60000000000001" fill="url(#mat)"/>
-    <ellipse cx="800" cy="1000" rx="480" ry="81.60000000000001" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+    <ellipse cx="800" cy="1000" rx="480" ry="81.60000000000001" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/></g>
   <rect width="1600" height="2000" fill="url(#vignette)" style="mix-blend-mode:multiply"/>
   <rect width="1600" height="2000" filter="url(#film)" opacity="0.055" style="mix-blend-mode:multiply"/>
 </svg>

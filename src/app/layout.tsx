@@ -107,7 +107,20 @@ export default async function RootLayout({
           `}</style>
         </noscript>
       </head>
-      <body className="texture-grain flex min-h-dvh flex-col bg-paper antialiased">
+      {/*
+        suppressHydrationWarning on <body> covers attributes injected before
+        React hydrates — password managers, translation and dark-mode
+        extensions all write onto <body>, and React reports the difference as a
+        mismatch it "won't patch up".
+
+        This is scoped, not a blanket silencer: the flag applies to this
+        element's own attributes only and does not extend to descendants, so a
+        genuine mismatch anywhere in the tree is still reported.
+      */}
+      <body
+        suppressHydrationWarning
+        className="texture-grain flex min-h-dvh flex-col bg-paper antialiased"
+      >
         {children}
       </body>
     </html>

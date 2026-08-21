@@ -51,6 +51,7 @@
   <rect x="128" y="200" width="416" height="840" fill="#FFFFFF" opacity="0.13"/>
   <rect x="128" y="200" width="416" height="840" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>
   <ellipse cx="800" cy="1720" rx="672" ry="140" fill="#6E5530" opacity="0.18"/>
+  <g transform="translate(-224.0 -369.6) scale(1.28)">
     <ellipse cx="800" cy="1420" rx="299.2" ry="36" fill="url(#contact)" opacity="1"/>
     <path d="M 712 1400
              C 536 1218, 571.2 984, 726.08 880
@@ -59,7 +60,7 @@
           fill="url(#mat)"/>
     <path d="M 800 1400 C 1064 1218, 1028.8 984, 873.92 880 L 800 880 Z" fill="#6E5530" opacity="0.32"/>
     <ellipse cx="800" cy="880" rx="73.92" ry="24.64" fill="#6E5530"/>
-    <ellipse cx="800" cy="880" rx="73.92" ry="24.64" fill="none" stroke="#FFFFFF" stroke-opacity="0.2"/>
+    <ellipse cx="800" cy="880" rx="73.92" ry="24.64" fill="none" stroke="#FFFFFF" stroke-opacity="0.2"/></g>
   <rect width="1600" height="2000" fill="url(#vignette)" style="mix-blend-mode:multiply"/>
   <rect width="1600" height="2000" filter="url(#film)" opacity="0.055" style="mix-blend-mode:multiply"/>
 </svg>

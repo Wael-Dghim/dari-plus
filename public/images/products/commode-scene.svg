@@ -51,6 +51,7 @@
   <rect x="128" y="200" width="416" height="840" fill="#FFFFFF" opacity="0.13"/>
   <rect x="128" y="200" width="416" height="840" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>
   <ellipse cx="800" cy="1720" rx="672" ry="140" fill="#CFC5B6" opacity="0.18"/>
+  <g transform="translate(-224.0 -369.6) scale(1.28)">
     <ellipse cx="800" cy="1496" rx="506.88" ry="48" fill="url(#contact)" opacity="1"/>
     <rect x="483.20000000000005" y="1440" width="633.6" height="70" fill="#CFC5B6"/>
     <rect x="448.00000000000006" y="680" width="704" height="188" fill="url(#mat)"/>
@@ -62,7 +63,7 @@
       <rect x="715.52" y="1143.6" width="168.95999999999998" height="3" rx="1.5" fill="#9C7C4A" opacity="0.9"/><rect x="448.00000000000006" y="1250" width="704" height="188" fill="url(#mat)"/>
       <rect x="448.00000000000006" y="1436" width="704" height="2" fill="#CFC5B6" opacity="0.8"/>
       <rect x="715.52" y="1333.6" width="168.95999999999998" height="3" rx="1.5" fill="#9C7C4A" opacity="0.9"/>
-    <rect x="448.00000000000006" y="680" width="704" height="2" fill="#FFFFFF" opacity="0.2"/>
+    <rect x="448.00000000000006" y="680" width="704" height="2" fill="#FFFFFF" opacity="0.2"/></g>
   <rect width="1600" height="2000" fill="url(#vignette)" style="mix-blend-mode:multiply"/>
   <rect width="1600" height="2000" filter="url(#film)" opacity="0.055" style="mix-blend-mode:multiply"/>
 </svg>

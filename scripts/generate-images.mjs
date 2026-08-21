@@ -180,6 +180,23 @@ function shadow(cx, cy, rx, ry, opacity = 1) {
   return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#contact)" opacity="${opacity}"/>`;
 }
 
+/**
+ * Scales the subject up within the frame without moving the stage.
+ *
+ * The shapes are drawn at a comfortable elevation scale, which leaves a lot of
+ * bare wall above them — fine on a wide hero, but at card size it reads as an
+ * empty photograph. Scaling about the horizon line enlarges the piece while
+ * keeping it planted on the floor, so the crop tightens without the object
+ * appearing to float.
+ */
+function zoom(body, w, h, horizon, scale) {
+  const cx = w / 2;
+  const cy = h * horizon;
+  const tx = cx * (1 - scale);
+  const ty = cy * (1 - scale);
+  return `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${scale})">${body}</g>`;
+}
+
 /** Film grain + vignette, always the last layer. */
 function finish(w, h) {
   return `
@@ -462,7 +479,7 @@ function productScene(product, colorKey, variantIndex) {
   const finishSpec = FINISHES[colorKey] ?? FINISHES.chene;
   const body = `
   ${stage(W, H, 0.74)}
-  ${shapes[product.shape](W, H, "mat", finishSpec.shade)}
+  ${zoom(shapes[product.shape](W, H, "mat", finishSpec.shade), W, H, 0.74, 1.42)}
   ${finish(W, H)}`;
   write(`products/${product.slug}-${colorKey}.svg`, svg(W, H, defs, body));
   return variantIndex;
@@ -492,7 +509,7 @@ function lifestyleScene(product, colorKey) {
   <rect x="${W * 0.08}" y="${H * 0.1}" width="${W * 0.26}" height="${H * 0.42}" fill="#FFFFFF" opacity="0.13"/>
   <rect x="${W * 0.08}" y="${H * 0.1}" width="${W * 0.26}" height="${H * 0.42}" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>
   <ellipse cx="${W * 0.5}" cy="${H * 0.86}" rx="${W * 0.42}" ry="${H * 0.07}" fill="${f.shade}" opacity="0.18"/>
-  ${shapes[product.shape](W, H, "mat", f.shade)}
+  ${zoom(shapes[product.shape](W, H, "mat", f.shade), W, H, 0.66, 1.28)}
   ${finish(W, H)}`;
   write(`products/${product.slug}-scene.svg`, svg(W, H, defs, body));
 }

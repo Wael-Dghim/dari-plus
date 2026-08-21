@@ -53,11 +53,12 @@
   <rect x="128" y="200" width="416" height="840" fill="#FFFFFF" opacity="0.13"/>
   <rect x="128" y="200" width="416" height="840" fill="none" stroke="#FFFFFF" stroke-opacity="0.16"/>
   <ellipse cx="800" cy="1720" rx="672" ry="140" fill="#CBC6BC" opacity="0.18"/>
+  <g transform="translate(-224.0 -369.6) scale(1.28)">
     <ellipse cx="800" cy="1317.44" rx="540.8000000000001" ry="60" fill="url(#contact)" opacity="1"/>
     <path d="M 384 1100 L 800 958.56 L 1216 1100 L 800 1241.44 Z" fill="url(#mat)"/>
     <path d="M 384 1100 L 800 1241.44 L 800 1277.44 L 384 1136 Z" fill="#CBC6BC"/>
     <path d="M 1216 1100 L 800 1241.44 L 800 1277.44 L 1216 1136 Z" fill="#CBC6BC" opacity="0.72"/>
-    <path d="M 384 1100 L 800 958.56 L 1216 1100" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M 384 1100 L 800 958.56 L 1216 1100" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/></g>
   <rect width="1600" height="2000" fill="url(#vignette)" style="mix-blend-mode:multiply"/>
   <rect width="1600" height="2000" filter="url(#film)" opacity="0.055" style="mix-blend-mode:multiply"/>
 </svg>

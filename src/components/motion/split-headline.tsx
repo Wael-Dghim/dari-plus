@@ -37,6 +37,23 @@ export function SplitHeadline({
     const el = ref.current;
     if (!el) return;
 
+    // Already on screen at mount — show without waiting for the observer's
+    // first asynchronous callback.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setShown(true);
+      return;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+
+    // `threshold: 0`, deliberately: a ratio threshold is a fraction of the
+    // element's own area, and a display headline can be taller than the
+    // viewport — in which case a value like 0.2 is unreachable and the words
+    // never arrive.
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -44,7 +61,7 @@ export function SplitHeadline({
           io.disconnect();
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0 },
     );
 
     io.observe(el);
